@@ -1,0 +1,7 @@
+# Copy this example to database.properties and edit the local copy.
+# The URL selects the MySQL host, port and database name.
+db.url=jdbc:mysql://localhost:3306/laboratories
+# MySQL account the application uses to open a connection.
+db.user=your_mysql_user
+# Password belonging to that MySQL account.
+db.password=your_mysql_password

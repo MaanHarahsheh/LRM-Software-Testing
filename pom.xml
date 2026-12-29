@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Root element of the Maven project -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <!-- Version of the Maven POM format -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ================= PROJECT INFORMATION ================= -->
+
+    <!-- Organization or team identifier -->
+    <groupId>com.university</groupId>
+
+    <!-- Project identifier -->
+    <artifactId>laboratories-resource-management</artifactId>
+
+    <!-- Application version. SNAPSHOT means under development -->
+    <version>1.0-SNAPSHOT</version>
+
+    <!-- Package the application for a Jakarta Servlet container -->
+    <packaging>war</packaging>
+
+
+    <!-- ================= PROJECT SETTINGS ================= -->
+
+    <properties>
+
+        <!-- Target Java 17 language features and APIs  -->
+        <maven.compiler.release>17</maven.compiler.release>
+
+        <!-- Support UTF-8 characters, including Arabic -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    </properties>
+
+
+    <!-- ================= EXTERNAL LIBRARIES ================= -->
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Servlet API -->
+        <!-- Provides HttpServlet, HttpSession, Filter, etc. -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+
+            <!-- Jetty supplies this API at runtime -->
+            <scope>provided</scope>
+        </dependency>
+
+
+        <!-- MySQL JDBC driver -->
+        <!-- Allows Java to communicate with MySQL -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>26.10.0</version>
+
+            <!-- Include the driver in the WAR for execution -->
+            <scope>runtime</scope>
+        </dependency>
+
+    </dependencies>
+
+
+    <!-- ================= BUILD CONFIGURATION ================= -->
+
+    <build>
+        <!-- Copy shared resources to target/classes and leave each developer's database settings on disk. -->
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <excludes>
+                    <exclude>database.properties</exclude>
+                    <exclude>database.local.properties</exclude>
+                </excludes>
+            </resource>
+        </resources>
+
+        <!-- Output filename will be L.R.M.war laboratories-resource-management -->
+        <finalName>L.R.M</finalName>
+
+        <plugins>
+
+            <!-- Compile Java source files into .class files -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+
+
+            <!-- Package the complete web application -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+
+                <configuration>
+
+                    <!-- Location of JSP, HTML, CSS, JS and WEB-INF -->
+                    <warSourceDirectory>${project.basedir}/src/main/front_end</warSourceDirectory>
+                    <!-- Also exclude local settings from the final WAR if an older build left a copy in target/classes. -->
+                    <packagingExcludes>WEB-INF/classes/database.properties,WEB-INF/classes/database.local.properties</packagingExcludes>
+
+                </configuration>
+
+            </plugin>
+            <plugin>
+                <groupId>org.eclipse.jetty.ee10</groupId>
+                <artifactId>jetty-ee10-maven-plugin</artifactId>
+                <version>12.1.16</version>
+
+                <configuration>
+                    <!-- Check for changes every second -->
+                    <scan>1</scan>
+
+                    <webApp>
+                        <!-- Application URL -->
+                        <contextPath>/L.R.M</contextPath>
+
+                        <!-- Your custom frontend directory -->
+                        <baseResourceAsString>${project.basedir}/src/main/front_end</baseResourceAsString>
+                    </webApp>
+                </configuration>
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>

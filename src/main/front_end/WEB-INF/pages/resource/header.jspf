@@ -1,0 +1,41 @@
+<%@ page contentType="text/html; charset=UTF-8" import="java.util.*,model.resource.factory.ResourceFactory,filter.SessionKeys" %>
+<%@ include file="../../components/escape.jspf" %>
+<%!
+    private boolean mapped(jakarta.servlet.ServletContext context, String route) {
+        return context.getServletRegistrations().values().stream().anyMatch(s -> s.getMappings().contains(route));
+    }
+    private List<Map<String,String>> rows(jakarta.servlet.http.HttpServletRequest req, String key) {
+        return (List<Map<String,String>>) req.getAttribute(key);
+    }
+%>
+<%
+    String root = request.getContextPath();
+    String base = root + "/resource/";
+    boolean manager = Boolean.TRUE.equals(request.getAttribute("manager"));
+    boolean system = Boolean.TRUE.equals(request.getAttribute("system"));
+    String token = (String) session.getAttribute(SessionKeys.FORM_TOKEN);
+    Map<String,String> row = (Map<String,String>) request.getAttribute("row");
+    ResourceFactory factory = (ResourceFactory) request.getAttribute("factory");
+%>
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Resources | Laboratories Resource Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="<%= root %>/style.css">
+    <style>
+        nav { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem }
+        .registration textarea { font:inherit; padding:.65rem; resize:vertical }
+        .registration label { grid-template-columns:minmax(0,1fr) }
+        img { max-width:100%; max-height:22rem }
+        dd { white-space:pre-wrap }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="<%= root %>/user/account">My account</a>
+    <a href="<%= base %>list">Resources</a>
+    <a href="<%= root %>/reservation/list"><%= manager ? "Reservation requests" : "My reservations" %></a>
+    <% if (manager) { %><a href="<%= base %>create">Add resource</a><% } %>
+    <% if (system) { %><a href="<%= base %>categories">Categories and assignments</a><% } %>
+</nav>

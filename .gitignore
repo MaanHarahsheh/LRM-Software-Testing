@@ -1,0 +1,23 @@
+# Maven build output
+/target/
+*.class
+*.war
+
+# Personal IDE settings
+/.vscode/
+/.idea/
+*.iml
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+/database.local.properties
+/src/main/resources/database.properties
+/src/main/resources/database.local.properties
+
+# Logs and OS files
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

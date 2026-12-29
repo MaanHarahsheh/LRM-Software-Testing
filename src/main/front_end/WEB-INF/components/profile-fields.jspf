@@ -1,0 +1,44 @@
+<%@ page import="DTO.UserDTO,model.User.Choices,java.util.Map" %>
+<%
+    UserDTO profile = (UserDTO) request.getAttribute("profile");
+    String selectedFaculty = profile == null ? request.getParameter("facultyId") : Long.toString(profile.facultyId());
+    String selectedDepartment = profile == null ? request.getParameter("departmentId") : Long.toString(profile.departmentId());
+%>
+        <label>Full name
+            <input type="text" name="fullName" maxlength="150" required value="<%= escapeHtml(profile == null ? request.getParameter("fullName") : profile.fullName()) %>">
+        </label>
+        <label>University email
+            <input type="email" name="email" maxlength="254" required value="<%= escapeHtml(profile == null ? request.getParameter("email") : profile.email()) %>">
+        </label>
+        <label>University ID
+            <input type="text" name="universityId" maxlength="64" required value="<%= escapeHtml(profile == null ? request.getParameter("universityId") : profile.universityId()) %>">
+        </label>
+
+        <label>Faculty
+            <select name="facultyId" id="faculty" required>
+                <option value="">Choose a faculty</option>
+                <% for (Map.Entry<Long, String> faculty : choices.faculties().entrySet()) { %>
+                    <option value="<%= faculty.getKey() %>" <%= faculty.getKey().toString().equals(selectedFaculty) ? "selected" : "" %>>
+                        <%= escapeHtml(faculty.getValue()) %>
+                    </option>
+                <% } %>
+            </select>
+        </label>
+
+        <label>Department
+            <select name="departmentId" id="department" required>
+                <option value="">Choose a department</option>
+
+                <%-- Each outer map key is a faculty ID. The inner map holds its departments. --%>
+                <% for (Map.Entry<Long, Map<Long, String>> group : choices.departments().entrySet()) { %>
+                    <optgroup label="<%= escapeHtml(choices.faculties().get(group.getKey())) %>" data-faculty="<%= group.getKey() %>">
+
+                        <% for (Map.Entry<Long, String> department : group.getValue().entrySet()) { %>
+                            <option value="<%= department.getKey() %>" <%= department.getKey().toString().equals(selectedDepartment) ? "selected" : "" %>>
+                                <%= escapeHtml(department.getValue()) %>
+                            </option>
+                        <% } %>
+                    </optgroup>
+                <% } %>
+            </select>
+        </label>
