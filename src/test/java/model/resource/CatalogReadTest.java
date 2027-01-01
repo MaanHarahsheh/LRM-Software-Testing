@@ -1,3 +1,9 @@
+/*
+ * Manaf - R16
+ * Checks resource lists, details and images returned to each viewer.
+ * Verifies access by role and department, availability filtering,
+ * ordering of equal names and responses to missing or restricted items.
+ */
 package model.resource;
 
 import java.util.*;

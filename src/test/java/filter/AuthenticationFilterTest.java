@@ -1,3 +1,9 @@
+/*
+ * Maan - R04
+ * Checks which requests can pass through the authentication filter.
+ * Covers public routes, anonymous access to protected pages,
+ * missing session attributes and outdated session versions.
+ */
 package filter;
 
 import model.TestAccounts;

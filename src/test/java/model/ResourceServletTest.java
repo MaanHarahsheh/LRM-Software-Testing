@@ -1,3 +1,9 @@
+/*
+ * Laith - R06-R10
+ * Exercises resource management through authenticated HTTP requests.
+ * Checks creation, edits, image uploads, status changes and deletion
+ * against database records, including denied actions and SQL failures.
+ */
 package model;
 
 import java.io.ByteArrayOutputStream;

@@ -1,3 +1,9 @@
+/*
+ * Maan - R02
+ * Checks password hashing and verification for login.
+ * Verifies that fresh salts produce different hashes for the same
+ * password and that a different password fails verification.
+ */
 package model;
 
 import org.junit.Test;

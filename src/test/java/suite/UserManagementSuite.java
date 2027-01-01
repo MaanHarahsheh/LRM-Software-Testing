@@ -1,3 +1,9 @@
+/*
+ * Maan - R01-R05
+ * Groups the nine user management test classes into one JUnit suite.
+ * Runs registration, login, profile, access control and logout tests,
+ * including password length and hashing checks.
+ */
 package suite;
 
 import controller.PasswordLengthTest;

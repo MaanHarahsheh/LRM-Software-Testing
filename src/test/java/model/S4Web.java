@@ -1,3 +1,9 @@
+/*
+ * Manaf - R16-R20
+ * Provides a separate HTTP session for each test user.
+ * Manages cookies and form tokens and exposes response details so
+ * tests can check page content, status codes and redirects.
+ */
 package model;
 
 import java.net.*;

@@ -1,3 +1,9 @@
+/*
+ * Maan - R02
+ * Checks that a successful login replaces the anonymous session.
+ * Covers invalid credentials, blocked or unapproved accounts,
+ * input limits and attempts to use demo login remotely.
+ */
 package controller;
 
 import filter.SessionKeys;

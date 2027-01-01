@@ -1,3 +1,9 @@
+/*
+ * Maan - R04
+ * Checks access to the user directory after authentication.
+ * Verifies that an administrator can view the directory and that
+ * a student or a request without an account receives HTTP 403.
+ */
 package filter;
 
 import java.util.List;

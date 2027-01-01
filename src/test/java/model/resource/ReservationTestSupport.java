@@ -1,3 +1,9 @@
+/*
+ * Omar - R11-R15
+ * Provides servlet doubles and shared MySQL fixtures for reservation tests.
+ * Sets up users and resources, captures responses, counts saved rows
+ * and supports rollback checks by making history inserts fail.
+ */
 package model.resource;
 
 import controller.ReservationServlet;

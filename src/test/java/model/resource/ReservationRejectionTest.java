@@ -1,3 +1,9 @@
+/*
+ * Manaf - R19
+ * Checks how the servlet trims and validates rejection reasons.
+ * Verifies reviewer permissions, reason length limits, slot release
+ * and rollback when the history insert fails.
+ */
 package model.resource;
 
 import model.S4Fixture;

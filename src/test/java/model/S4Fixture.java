@@ -1,3 +1,9 @@
+/*
+ * Manaf - R16-R20
+ * Provides shared database setup and cleanup for the resource and
+ * reservation tests. Creates users, rooms and bookings and supplies
+ * helpers to check availability, review decisions and history entries.
+ */
 package model;
 
 import java.sql.*;

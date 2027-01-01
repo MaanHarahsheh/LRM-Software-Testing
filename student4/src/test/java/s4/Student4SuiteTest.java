@@ -1,3 +1,9 @@
+/*
+ * Manaf - R16-R20
+ * Runs the five browsing, maintenance, approval, rejection and history
+ * test classes together. Prepares an empty local MySQL schema and
+ * starts embedded Tomcat for the suite's HTTP requests.
+ */
 package s4;
 
 import controller.*;

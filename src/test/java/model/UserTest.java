@@ -1,3 +1,9 @@
+/*
+ * Maan - R01
+ * Checks registration errors in the user model and servlet.
+ * Verifies that the model rejects a whitespace-only password and
+ * that missing database settings produce an HTTP 503 response.
+ */
 package model;
 
 import DTO.UserDTO;

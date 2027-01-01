@@ -1,3 +1,9 @@
+/*
+ * Manaf - R18
+ * Checks that approval revalidates the reviewer, requester and resource.
+ * Covers changes in eligibility, maintenance, conflicting bookings,
+ * review times and rollback if the history entry cannot be saved.
+ */
 package model.resource;
 
 import java.time.*;

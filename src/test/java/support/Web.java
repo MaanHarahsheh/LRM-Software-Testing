@@ -1,3 +1,9 @@
+/*
+ * Maan - R01-R05
+ * Supplies servlet request, response and session doubles for user tests.
+ * Simulates sign-in, form submissions and filter calls, and records
+ * status codes, redirects, forwards and session invalidations.
+ */
 package support;
 
 import controller.UserServlet;

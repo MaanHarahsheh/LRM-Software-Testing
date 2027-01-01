@@ -1,3 +1,9 @@
+/*
+ * Maan - R05
+ * Checks that logout ends the session and protects the next request.
+ * Covers missing or incorrect tokens, GET requests and logout
+ * attempts without an active session.
+ */
 package controller;
 
 import filter.SessionKeys;

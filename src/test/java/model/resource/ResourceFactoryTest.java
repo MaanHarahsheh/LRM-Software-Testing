@@ -1,3 +1,9 @@
+/*
+ * Laith - R06
+ * Checks that the factory creates the selected resource type and
+ * preserves its fields. Covers unknown types, required text lengths,
+ * numeric limits, IDs and operating hours.
+ */
 package model.resource;
 
 import java.util.*;

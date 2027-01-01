@@ -1,3 +1,9 @@
+/*
+ * Maan - R01
+ * Checks that a valid registration creates exactly one pending account.
+ * Verifies that duplicate emails, invalid faculty or department choices
+ * and requests for an administrator role are rejected.
+ */
 package controller;
 
 import model.TestAccounts;

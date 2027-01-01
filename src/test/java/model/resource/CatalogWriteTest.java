@@ -1,3 +1,9 @@
+/*
+ * Laith - R06, R09
+ * Checks how catalog writes handle errors and unauthorized changes.
+ * Covers a missing generated key on creation, an unknown status action
+ * and a status change attempted with an outdated account.
+ */
 package model.resource;
 
 import java.lang.reflect.*;

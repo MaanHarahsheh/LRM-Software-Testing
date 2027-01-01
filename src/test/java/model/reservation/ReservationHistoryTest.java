@@ -1,3 +1,9 @@
+/*
+ * Manaf - R20
+ * Compares reservation history from the DAO with the rendered page.
+ * Checks visibility by role, resource filters, ordering of events with
+ * equal timestamps, empty results and invalid requests.
+ */
 package model.reservation;
 
 import DTO.ReservationHistoryDTO;

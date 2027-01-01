@@ -1,3 +1,9 @@
+/*
+ * Omar - R12
+ * Checks which time slots the reservation servlet and availability
+ * service accept. Covers operating hours, access restrictions,
+ * overlapping bookings and slots that meet at a boundary.
+ */
 package model.resource;
 
 import static org.junit.Assert.*;

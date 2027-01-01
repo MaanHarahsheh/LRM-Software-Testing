@@ -1,3 +1,9 @@
+/*
+ * Omar - R15
+ * Checks which reservation pages students and laboratory administrators
+ * can open. Verifies HTTP status codes and the destination JSP for
+ * list, creation, management and history requests.
+ */
 package model.resource;
 
 import static org.junit.Assert.*;

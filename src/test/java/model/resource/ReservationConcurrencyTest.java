@@ -1,3 +1,9 @@
+/*
+ * Omar - R13
+ * Uses independent MySQL connections to check concurrent bookings
+ * and approvals. Covers lock release after commit or rollback,
+ * overlapping requests, adjacent slots and different resources.
+ */
 package model.resource;
 
 import static org.junit.Assert.*;

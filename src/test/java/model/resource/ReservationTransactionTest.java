@@ -1,3 +1,9 @@
+/*
+ * Omar - R11
+ * Checks that a reservation and its first history entry are saved together.
+ * Covers role-specific purposes, form tokens, trimmed notes and
+ * rollback when the history insert fails.
+ */
 package model.resource;
 
 import static org.junit.Assert.*;

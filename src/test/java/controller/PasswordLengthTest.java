@@ -1,3 +1,9 @@
+/*
+ * Maan - R01
+ * Checks the registration password limits with four parameterized cases.
+ * Lengths 15 and 128 should create an account. Lengths 14 and 129
+ * should return the form without adding a database record.
+ */
 package controller;
 
 import filter.SessionKeys;

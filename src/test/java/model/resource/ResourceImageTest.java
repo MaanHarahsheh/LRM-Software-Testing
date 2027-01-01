@@ -1,3 +1,9 @@
+/*
+ * Laith - R08
+ * Checks how optional resource images are read and validated.
+ * Covers omitted or invalid files, format detection, byte and pixel
+ * limits, and preservation of the original image bytes.
+ */
 package model.resource;
 
 import jakarta.servlet.http.Part;

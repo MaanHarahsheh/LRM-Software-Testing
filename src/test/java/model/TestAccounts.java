@@ -1,3 +1,9 @@
+/*
+ * Maan - R01-R05
+ * Provides temporary MySQL accounts for the user management tests.
+ * Creates users with selected roles and account states, checks stored
+ * registration data and removes the fixture's own records on close.
+ */
 package model;
 
 import DTO.UserDTO;

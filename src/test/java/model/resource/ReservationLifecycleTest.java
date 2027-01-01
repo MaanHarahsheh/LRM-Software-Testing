@@ -1,3 +1,9 @@
+/*
+ * Omar - R14
+ * Checks approval, rejection, cancellation and completion of bookings.
+ * Verifies permissions, status and history changes, rejection reason
+ * lengths and the time limits for cancellation and completion.
+ */
 package model.resource;
 
 import static org.junit.Assert.*;

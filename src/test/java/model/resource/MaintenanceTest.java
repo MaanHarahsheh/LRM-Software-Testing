@@ -1,3 +1,9 @@
+/*
+ * Manaf - R17
+ * Checks how maintenance windows affect availability and booking requests.
+ * Compares adjacent and overlapping intervals and verifies reservation
+ * and history records when a request succeeds or rolls back.
+ */
 package model.resource;
 
 import java.sql.Date;

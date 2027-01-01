@@ -1,3 +1,9 @@
+/*
+ * Maan - R03
+ * Checks that profile edits affect only the signed-in account.
+ * Verifies stored values after invalid edits and checks that a stale
+ * update leaves the profile unchanged and reports a version conflict.
+ */
 package controller;
 
 import DTO.UserDTO;
